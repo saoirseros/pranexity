@@ -1,7 +1,45 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Users, Globe, TrendingUp } from 'lucide-react';
+import { ArrowRight, Zap, Users, Globe, TrendingUp, Activity, GraduationCap, ShoppingBag } from 'lucide-react';
 import Hero from '../components/Hero';
+import React, { useEffect, useState } from "react";
+import video from '../Assetes/gettyimages-2042848752-640_adpp.mp4'
+
+const AnimatedCounter = ({ value }) => {
+  const [count, setCount] = useState(0);
+
+  const isK = value.includes("K");
+  const isPercent = value.includes("%");
+  const numericPart = parseFloat(value.replace(/[^\d.]/g, ""));
+  const target = isK ? numericPart * 1000 : numericPart;
+
+  useEffect(() => {
+    let start = 0;
+    const duration = 2000;
+    const stepTime = 10;
+    const increment = target / (duration / stepTime);
+
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= target) {
+        clearInterval(timer);
+        setCount(target);
+      } else {
+        setCount(start);
+      }
+    }, stepTime);
+
+    return () => clearInterval(timer);
+  }, [target]);
+
+  const displayValue = () => {
+    if (isK) return `${Math.floor(count / 1000)}K+`;
+    if (isPercent) return `${Math.floor(count)}%`;
+    return `${Math.floor(count)}+`;
+  };
+
+  return <div className="text-4xl md:text-5xl font-bold mb-2">{displayValue()}</div>;
+};
 
 const Home = () => {
   const verticals = [
@@ -32,9 +70,9 @@ const Home = () => {
   ];
 
   const stats = [
-    { icon: Users, value: '100K+', label: 'Users Empowered' },
-    { icon: Zap, value: '50+', label: 'AI Solutions' },
-    { icon: Globe, value: '15+', label: 'Cities Covered' },
+    { icon: Users, value: '10K+', label: 'Users Empowered' },
+    { icon: Zap, value: '30+', label: 'AI Solutions' },
+    { icon: Globe, value: '10+', label: 'Cities Covered' },
     { icon: TrendingUp, value: '95%', label: 'Client Satisfaction' },
   ];
 
@@ -47,6 +85,7 @@ const Home = () => {
         ctaLink="/services"
       />
 
+      {/* Transforming Industries */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <motion.div
@@ -92,6 +131,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Stats Section */}
       <section className="py-20 bg-gradient-to-br from-slate-800 via-cyan-900 to-teal-900 text-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -105,7 +145,7 @@ const Home = () => {
                 className="text-center"
               >
                 <stat.icon className="w-12 h-12 mx-auto mb-4" />
-                <div className="text-4xl md:text-5xl font-bold mb-2">{stat.value}</div>
+                <AnimatedCounter value={stat.value} />
                 <div className="text-lg opacity-90">{stat.label}</div>
               </motion.div>
             ))}
@@ -113,6 +153,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Why Choose Pranexity */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -162,6 +203,7 @@ const Home = () => {
               </Link>
             </motion.div>
 
+            {/* 🎥 Replaced Image with Looping Video */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -169,10 +211,13 @@ const Home = () => {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <img
-                src="https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=800"
-                alt="AI Technology"
-                className="rounded-2xl shadow-2xl"
+              <video
+                src={video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="rounded-2xl shadow-2xl w-full h-auto object-cover"
               />
               <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-2xl -z-10"></div>
             </motion.div>
@@ -180,6 +225,7 @@ const Home = () => {
         </div>
       </section>
 
+      {/* CTA Section */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 text-center">
           <motion.div
@@ -215,7 +261,5 @@ const Home = () => {
     </div>
   );
 };
-
-import { Activity, GraduationCap, ShoppingBag } from 'lucide-react';
 
 export default Home;
